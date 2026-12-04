@@ -1,20 +1,14 @@
-class Solution(object):
-    def lengthOfLongestSubstring(self, s):
-        """
-        :type s: str
-        :rtype: int
-        """
-        longest = ""
-        maxval = 0
-        if len(s) == 1:
-            return 1
+class Solution:
+    def lengthOfLongestSubstring(self, s: str) -> int:
+        res = 0
+        l = 0
+        charSet = set()
 
-        for i in s:
-            if i in longest:
-                maxval = max(maxval, len(longest))
-                sliceindx = longest.find(i)
-                longest = longest[sliceindx+1::] + i
-            else:
-                longest = longest + i
-        maxval = max(len(longest), maxval)
-        return maxval
+        for r in range(len(s)):
+            while s[r] in charSet:
+                charSet.remove(s[l])
+                l += 1
+            charSet.add(s[r]) 
+            res = max(res, r - l + 1)
+        return res
+            
